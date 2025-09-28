@@ -10,7 +10,7 @@ let employees = [
     {
         name: "Raiden",
         hourlyRate: 20,
-        hoursWorked: 30,
+        hoursWorked: 45,
     },
     {
         name: "Roxas",
@@ -29,8 +29,8 @@ let employees = [
     },
     {
         name: "Apollo",
-        hourlyRate: 15,
-        hoursWorked: 30,
+        hourlyRate: 25,
+        hoursWorked: 50,
     }
 ]
 
@@ -58,4 +58,27 @@ function calculateOvertimePay(rate, hours) {
 
 function calculateTaxes(grossPay) {
     return grossPay * 0.15;
+}
+
+// Step 6: 
+
+function processPayroll(employee) {
+    let basePay = calculateBasePay(employee.hourlyRate, employee.hoursWorked);
+    let overtimePay = calculateOvertimePay(employee.hourlyRate, employee.hoursWorked);
+    let grossPay = basePay + overtimePay;
+    let netPay = grossPay - calculateTaxes(grossPay);
+
+    return {
+        name: employee.name,
+        basePay: basePay,
+        overtimePay: overtimePay,
+        grossPay: grossPay,
+        netPay: netPay,
+    };
+}
+
+// Step 7:
+
+for (let emp of employees) {
+    console.log(processPayroll(emp));
 }
