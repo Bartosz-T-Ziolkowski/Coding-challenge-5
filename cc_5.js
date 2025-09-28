@@ -2,6 +2,10 @@
 
 // Code goes here
 
+// Step 1:
+
+// Step 2:
+
 let employees = [
     {
         name: "Raiden",
@@ -29,3 +33,29 @@ let employees = [
         hoursWorked: 30,
     }
 ]
+
+// Step 3:
+
+function calculateBasePay(rate, hours) {
+    if (hours <= 40) {
+        return rate * hours;
+    } else {
+        return rate * 40;
+    }
+}
+
+// Step 4
+
+function calculateOvertimePay(rate, hours) {
+    if (hours > 40) {
+        return (hours - 40) * rate * 1.5;
+    } else {
+        return 0;
+    }
+}
+
+// Step 5:
+
+function calculateTaxes(grossPay) {
+    return grossPay * 0.15;
+}
